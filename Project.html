@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kadalvizhi — Eyes on the Sea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --surface-bright:#caf0f8;
+    --surface-foam:#90e0ef;
+    --surface-mid:#0077b6;
+    --surface-twilight:#023e8a;
+    --surface-deep:#03045e;
+    --signal:#ff6b35;
+    --signal-dim:#c94f21;
+    --kelp:#2ec4b6;
+    --ink-dark:#03045e;
+    --ink-mid:#04155e;
+    --ink-light:#f4fbfd;
+    --ink-light-dim:rgba(244,251,253,0.72);
+    --font-display:"Fraunces", serif;
+    --font-body:"Inter", sans-serif;
+    --font-mono:"JetBrains Mono", monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink-dark);
+    background:var(--surface-bright);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  a{color:inherit;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    opacity:0.75;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:currentColor;
+    display:inline-block;
+  }
+  h1,h2,h3{
+    font-family:var(--font-display);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  section{
+    position:relative;
+    padding:110px 0;
+  }
+  /* ===== NAV ===== */
+  nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    padding:20px 28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:var(--font-mono);
+    font-size:13px;
+    mix-blend-mode:difference;
+    color:#fff;
+  }
+  nav .brand{
+    display:flex; align-items:center; gap:8px;
+    font-weight:500; letter-spacing:0.03em;
+  }
+  nav .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--signal);
+    animation:blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+  nav a.cta-link{
+    border:1px solid currentColor;
+    padding:7px 16px;
+    border-radius:100px;
+    text-decoration:none;
+    letter-spacing:0.04em;
+  }
+
+  /* ===== HERO — SUNLIGHT ZONE ===== */
+  .zone-sunlight{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(255,255,255,0.55), transparent 60%),
+      linear-gradient(180deg, var(--surface-bright) 0%, var(--surface-foam) 100%);
+    padding-top:180px;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero-copy h1{
+    font-size:clamp(40px, 5.2vw, 68px);
+    line-height:1.03;
+    color:var(--ink-dark);
+  }
+  .hero-copy h1 em{
+    font-style:italic;
+    color:var(--signal);
+  }
+  .hero-copy p.lede{
+    font-size:18px;
+    max-width:46ch;
+    margin-top:22px;
+    color:rgba(3,4,94,0.78);
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    margin-top:36px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.03em;
+    padding:14px 24px;
+    border-radius:100px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:focus-visible{ outline:2px solid var(--ink-dark); outline-offset:3px; }
+  .btn-primary{
+    background:var(--ink-dark);
+    color:var(--ink-light);
+    box-shadow:0 6px 18px rgba(3,4,94,0.25);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{
+    border:1px solid rgba(3,4,94,0.35);
+    color:var(--ink-dark);
+  }
+  .btn-ghost:hover{ background:rgba(3,4,94,0.06); }
+
+  .meta-row{
+    margin-top:48px;
+    display:flex;
+    gap:32px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:rgba(3,4,94,0.6);
+    flex-wrap:wrap;
+  }
+  .meta-row strong{ display:block; color:var(--ink-dark); font-size:15px; font-family:var(--font-body); font-weight:600;}
+
+  /* SONAR SIGNATURE */
+  .sonar{
+    position:relative;
+    aspect-ratio:1/1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .sonar svg{ width:100%; height:100%; overflow:visible; }
+  .ping-ring{
+    fill:none;
+    stroke:var(--surface-mid);
+    stroke-width:1.2;
+    opacity:0;
+    transform-origin:200px 200px;
+    animation:ping 3.6s cubic-bezier(0.2,0.6,0.3,1) infinite;
+  }
+  .ping-ring.r2{ animation-delay:1.2s; }
+  .ping-ring.r3{ animation-delay:2.4s; }
+  @keyframes ping{
+    0%{ transform:scale(0.3); opacity:0.9; }
+    100%{ transform:scale(1.9); opacity:0; }
+  }
+  .node-line{
+    stroke:rgba(3,4,94,0.28);
+    stroke-width:1;
+    stroke-dasharray:4 4;
+  }
+  .node-dot circle{ fill:var(--surface-deep); }
+  .node-pulse{
+    fill:var(--signal);
+    animation:nodeflash 3.6s ease-in-out infinite;
+  }
+  .node-pulse.n1{ animation-delay:0.4s; }
+  .node-pulse.n2{ animation-delay:1.1s; }
+  .node-pulse.n3{ animation-delay:1.8s; }
+  @keyframes nodeflash{
+    0%,15%{ r:3; opacity:0.5; }
+    20%{ r:8; opacity:1; }
+    35%,100%{ r:3; opacity:0.5; }
+  }
+  .node-label{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    fill:var(--ink-dark);
+    letter-spacing:0.02em;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ping-ring, .node-pulse, nav .dot{ animation:none !important; }
+  }
+
+  /* ===== SHARED SECTION SKINS ===== */
+  .zone-twilight{
+    background:linear-gradient(180deg, var(--surface-foam) 0%, var(--surface-mid) 45%, var(--surface-twilight) 100%);
+    color:var(--ink-light);
+  }
+  .zone-twilight .eyebrow, .zone-midnight .eyebrow{ color:var(--ink-light-dim); }
+  .zone-midnight{
+    background:linear-gradient(180deg, var(--surface-twilight) 0%, var(--surface-deep) 100%);
+    color:var(--ink-light);
+  }
+  .zone-surface-return{
+    background:linear-gradient(180deg, var(--surface-deep) 0%, #011037 100%);
+    color:var(--ink-light);
+  }
+  .depth-tag{
+    position:absolute;
+    top:40px; right:28px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:inherit;
+    opacity:0.55;
+    text-align:right;
+  }
+
+  h2.zone-title{
+    font-size:clamp(30px,3.6vw,44px);
+    max-width:16ch;
+    margin-bottom:20px;
+  }
+  p.zone-sub{
+    max-width:56ch;
+    font-size:16.5px;
+    opacity:0.86;
+  }
+
+  /* stat row */
+  .stat-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:rgba(244,251,253,0.18);
+    margin-top:64px;
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .stat{
+    background:rgba(2,26,74,0.35);
+    padding:30px 26px;
+  }
+  .stat .num{
+    font-family:var(--font-display);
+    font-size:40px;
+    font-weight:600;
+  }
+  .stat .num .unit{ font-size:20px; opacity:0.7; font-family:var(--font-mono);}
+  .stat .label{
+    margin-top:8px;
+    font-size:13.5px;
+    opacity:0.75;
+    max-width:26ch;
+  }
+
+  /* ===== FLOW / STEPS ===== */
+  .flow{
+    margin-top:70px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .flow-step{
+    background:rgba(244,251,253,0.06);
+    border:1px solid rgba(244,251,253,0.14);
+    border-radius:16px;
+    padding:26px 22px;
+    position:relative;
+  }
+  .flow-step .tag{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--signal);
+    letter-spacing:0.05em;
+  }
+  .flow-step h3{
+    font-size:18px;
+    margin-top:12px;
+    font-weight:600;
+    font-family:var(--font-body);
+  }
+  .flow-step p{
+    font-size:13.8px;
+    opacity:0.78;
+    margin-top:8px;
+    line-height:1.55;
+  }
+  .flow-arrow{
+    position:absolute;
+    top:50%; right:-20px;
+    transform:translateY(-50%);
+    font-family:var(--font-mono);
+    opacity:0.4;
+    font-size:16px;
+  }
+  .flow-step:last-child .flow-arrow{ display:none; }
+
+  /* recipients row inside flow */
+  .recipients{
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+    flex-wrap:wrap;
+  }
+  .recipients span{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    padding:4px 9px;
+    border-radius:100px;
+    border:1px solid rgba(244,251,253,0.3);
+    opacity:0.85;
+  }
+
+  /* ===== SPECIES CARDS ===== */
+  .species-grid{
+    margin-top:64px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+  }
+  .species-card{
+    background:rgba(3,4,94,0.4);
+    border:1px solid rgba(244,251,253,0.12);
+    border-radius:18px;
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .species-card .row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+  }
+  .species-card h3{
+    font-family:var(--font-body);
+    font-size:19px;
+    font-weight:600;
+  }
+  .status{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:0.04em;
+    padding:5px 10px;
+    border-radius:100px;
+    white-space:nowrap;
+  }
+  .status.vulnerable{ background:rgba(255,107,53,0.16); color:#ffab84; }
+  .status.endangered{ background:rgba(255,107,53,0.26); color:#ffc4a3; }
+  .status.critical{ background:var(--signal); color:#2a0d00; }
+  .species-card p{ font-size:14px; opacity:0.78; line-height:1.6; }
+  .species-card .where{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    opacity:0.55;
+    margin-top:auto;
+  }
+
+  /* ===== BUILD NOTES (technical) ===== */
+  .build-grid{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:rgba(244,251,253,0.14);
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .build-card{
+    background:rgba(1,16,55,0.55);
+    padding:28px 24px;
+  }
+  .build-card .icon-line{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--kelp);
+    margin-bottom:14px;
+    letter-spacing:0.05em;
+  }
+  .build-card h3{
+    font-family:var(--font-body);
+    font-size:16.5px;
+    font-weight:600;
+  }
+  .build-card p{
+    font-size:13.6px;
+    opacity:0.75;
+    margin-top:8px;
+    line-height:1.6;
+  }
+
+  /* ===== FOOTER / CTA ===== */
+  .footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:40px;
+  }
+  .footer-cta h2{
+    font-size:clamp(32px,4.4vw,52px);
+    max-width:14ch;
+  }
+  .footer-cta p{
+    margin-top:16px;
+    opacity:0.75;
+    max-width:42ch;
+  }
+  .tamil-note{
+    font-family:var(--font-mono);
+    font-size:12px;
+    opacity:0.55;
+    margin-top:40px;
+    border-top:1px solid rgba(244,251,253,0.15);
+    padding-top:20px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* reveal on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .sonar{ max-width:320px; margin:40px auto 0; }
+    .stat-row{ grid-template-columns:1fr; }
+    .flow{ grid-template-columns:1fr; }
+    .flow-arrow{ display:none; }
+    .species-grid{ grid-template-columns:1fr; }
+    .build-grid{ grid-template-columns:1fr; }
+    section{ padding:80px 0; }
+    .depth-tag{ position:static; margin-bottom:30px; text-align:left; opacity:0.6; }
+    .footer-inner{ align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><span class="dot"></span>KADALVIZHI</div>
+  <a class="cta-link" href="https://kadalvizhi-2k26.vercel.app" target="_blank" rel="noopener">Open App ↗</a>
+</nav>
+
+<!-- ============ HERO : SUNLIGHT ZONE ============ -->
+<section class="zone-sunlight">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">0–200M · EPIPELAGIC / SUNLIGHT ZONE</div>
+      <h1>Every net you report<br>is one less trap<br><em>for what's endangered.</em></h1>
+      <p class="lede">Kadalvizhi (கடல்விழி — "eye of the sea") turns fishermen into first responders for India's threatened marine life, routing ghost-net and plastic-waste reports straight to the Coast Guard, admins, and local volunteers who can act on them.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://kadalvizhi-2k26.vercel.app" target="_blank" rel="noopener">Open the live app →</a>
+        <a class="btn btn-ghost" href="#flow">See how a report travels</a>
+      </div>
+      <div class="meta-row">
+        <div><strong>Fishermen</strong>First responders</div>
+        <div><strong>3-way routing</strong>Admin · Coast Guard · Volunteers</div>
+        <div><strong>Vercel</strong>Deployed, mobile-first</div>
+      </div>
+    </div>
+
+    <div class="sonar" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <circle class="ping-ring r1" cx="200" cy="200" r="60"/>
+        <circle class="ping-ring r2" cx="200" cy="200" r="60"/>
+        <circle class="ping-ring r3" cx="200" cy="200" r="60"/>
+
+        <line class="node-line" x1="200" y1="200" x2="200" y2="60"/>
+        <line class="node-line" x1="200" y1="200" x2="330" y2="270"/>
+        <line class="node-line" x1="200" y1="200" x2="70" y2="270"/>
+
+        <g class="node-dot"><circle cx="200" cy="200" r="10"/></g>
+
+        <g>
+          <circle class="node-pulse n1" cx="200" cy="60" r="3"/>
+          <text class="node-label" x="200" y="42" text-anchor="middle">COAST GUARD</text>
+        </g>
+        <g>
+          <circle class="node-pulse n2" cx="330" cy="270" r="3"/>
+          <text class="node-label" x="330" y="292" text-anchor="middle">ADMIN</text>
+        </g>
+        <g>
+          <circle class="node-pulse n3" cx="70" cy="270" r="3"/>
+          <text class="node-label" x="70" y="292" text-anchor="middle">VOLUNTEERS</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM : TWILIGHT ZONE ============ -->
+<section class="zone-twilight">
+  <div class="depth-tag">200–1000M<br>MESOPELAGIC / TWILIGHT ZONE</div>
+  <div class="wrap">
+    <div class="eyebrow reveal">The threat</div>
+    <h2 class="zone-title reveal">Abandoned gear doesn't stop fishing when it's lost.</h2>
+    <p class="zone-sub reveal">Ghost nets keep catching long after they're forgotten — entangling turtles, dugongs, and seabirds, and breaking down into the plastic that endangered species mistake for food. Most of it is spotted only by the people already out on the water.</p>
+
+    <div class="stat-row reveal">
+      <div class="stat">
+        <div class="num">1<span class="unit">st</span></div>
+        <div class="label">responder is almost always the fisherman already at the location — not an agency</div>
+      </div>
+      <div class="stat">
+        <div class="num">3<span class="unit">recipients</span></div>
+        <div class="label">every report reaches at once: Admin, Indian Coast Guard, local volunteers</div>
+      </div>
+      <div class="stat">
+        <div class="num">0<span class="unit">apps</span></div>
+        <div class="label">built for Tamil Nadu's coast connect that report directly to response — until now</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLOW : still twilight->midnight ============ -->
+<section class="zone-midnight" id="flow">
+  <div class="depth-tag">1000–4000M<br>BATHYPELAGIC / MIDNIGHT ZONE</div>
+  <div class="wrap">
+    <div class="eyebrow reveal">How a report travels</div>
+    <h2 class="zone-title reveal">From open water to on-ground action.</h2>
+
+    <div class="flow reveal">
+      <div class="flow-step">
+        <div class="tag">STEP 01</div>
+        <h3>Spot it</h3>
+        <p>A fisherman finds a drifting net or plastic mass and opens Kadalvizhi on their phone — built app-like, edge-to-edge, no pinch-zoom, for use on deck.</p>
+        <span class="flow-arrow">→</span>
+      </div>
+      <div class="flow-step">
+        <div class="tag">STEP 02</div>
+        <h3>Capture</h3>
+        <p>Location and fisherman details are attached to the report, pinning the hazard to a real, findable spot in the water.</p>
+        <span class="flow-arrow">→</span>
+      </div>
+      <div class="flow-step">
+        <div class="tag">STEP 03</div>
+        <h3>Route</h3>
+        <p>The report is sent directly, in parallel, to the three parties who can respond.</p>
+        <div class="recipients">
+          <span>Admin</span><span>Coast Guard</span><span>Volunteers</span>
+        </div>
+        <span class="flow-arrow">→</span>
+      </div>
+      <div class="flow-step">
+        <div class="tag">STEP 04</div>
+        <h3>Clear it</h3>
+        <p>Gear and waste are removed before the next entanglement — protecting the species that depend on that stretch of water.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPECIES : still midnight ============ -->
+<section class="zone-midnight">
+  <div class="wrap">
+    <div class="eyebrow reveal">Who this protects</div>
+    <h2 class="zone-title reveal">Endangered along this coast, not somewhere abstract.</h2>
+    <p class="zone-sub reveal">Kadalvizhi's reporting zones sit along waters that are home to species already under pressure — every net removed is a hazard taken out of their habitat.</p>
+
+    <div class="species-grid reveal">
+      <div class="species-card">
+        <div class="row">
+          <h3>Olive Ridley Turtle</h3>
+          <span class="status vulnerable">Vulnerable</span>
+        </div>
+        <p>Nests along Tamil Nadu's coastline; entanglement in drifting nets is one of the leading threats during nesting season.</p>
+        <div class="where">Coastal nesting beaches, Tamil Nadu</div>
+      </div>
+      <div class="species-card">
+        <div class="row">
+          <h3>Dugong</h3>
+          <span class="status critical">Critically endangered · India</span>
+        </div>
+        <p>India's dugong population, concentrated in the Gulf of Mannar and Palk Bay, is directly threatened by net entanglement and seagrass habitat loss.</p>
+        <div class="where">Gulf of Mannar · Palk Bay</div>
+      </div>
+      <div class="species-card">
+        <div class="row">
+          <h3>Irrawaddy Dolphin</h3>
+          <span class="status endangered">Endangered</span>
+        </div>
+        <p>Coastal and estuarine dolphins that are especially vulnerable to bycatch in abandoned gillnets.</p>
+        <div class="where">Coastal estuaries, Bay of Bengal</div>
+      </div>
+      <div class="species-card">
+        <div class="row">
+          <h3>Coastal Seabirds</h3>
+          <span class="status vulnerable">Vulnerable</span>
+        </div>
+        <p>Terns and gulls that forage along the shoreline ingest microplastics and become entangled in floating net fragments.</p>
+        <div class="where">Shoreline and near-shore waters</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUILD NOTES ============ -->
+<section class="zone-surface-return">
+  <div class="wrap">
+    <div class="eyebrow reveal">Built for the field</div>
+    <h2 class="zone-title reveal">Technical notes, not marketing.</h2>
+
+    <div class="build-grid reveal">
+      <div class="build-card">
+        <div class="icon-line">◈ INTERFACE</div>
+        <h3>App-like on purpose</h3>
+        <p>Fixed viewport, no accidental pinch-zoom, edge-to-edge on notched screens — designed to be used one-handed on a moving boat, not browsed.</p>
+      </div>
+      <div class="build-card">
+        <div class="icon-line">◈ ROUTING</div>
+        <h3>Parallel, not sequential</h3>
+        <p>A single report reaches Admin, Indian Coast Guard, and local volunteers at the same time, instead of waiting on a hand-off between them.</p>
+      </div>
+      <div class="build-card">
+        <div class="icon-line">◈ DEPLOYMENT</div>
+        <h3>Live on Vercel</h3>
+        <p>Shipped as a deployed web app, reachable from any phone browser along the coast — no install step between spotting a hazard and reporting it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER / CTA ============ -->
+<section class="zone-surface-return" style="padding-top:0;">
+  <div class="wrap">
+    <div class="footer-inner reveal">
+      <div class="footer-cta">
+        <h2>Report a net.<br>Save a species.</h2>
+        <p>Kadalvizhi is live and taking reports from the coast. Open it, drop a pin, and route it to the people who can clear it.</p>
+        <div class="hero-actions" style="margin-top:26px;">
+          <a class="btn btn-primary" href="https://kadalvizhi-2k26.vercel.app" target="_blank" rel="noopener">kadalvizhi-2k26.vercel.app →</a>
+        </div>
+      </div>
+    </div>
+    <div class="tamil-note">
+      <span>கடல்விழி — "eye of the sea"</span>
+      <span>Admin · Indian Coast Guard · Local Volunteers</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold:0.15 });
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
